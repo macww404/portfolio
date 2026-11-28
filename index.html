@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="kk" data-theme="paper" data-font="sans" data-radius="soft">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f5f0">
+<title>Портфолио</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------------- Фон стильдері (баптаудан таңдалады) ---------------- */
+:root{--acc:#1b1b1a;--acc-ink:#fff;--r:14px;--ease:cubic-bezier(.22,.8,.24,1);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:"Lora",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+[data-theme="paper"]{--bg:#f7f5f0;--surface:#fffdf9;--ink:#1b1b1a;--mute:#6f6c66;--faint:#a8a49c;--line:#e6e1d7;--soft:#efebe3;color-scheme:light}
+[data-theme="snow"]{--bg:#fafafa;--surface:#ffffff;--ink:#111113;--mute:#68686f;--faint:#a6a6ad;--line:#e8e8eb;--soft:#f1f1f3;color-scheme:light}
+[data-theme="sand"]{--bg:#efe8dc;--surface:#f7f2e9;--ink:#2a241c;--mute:#776c5d;--faint:#ab9f8d;--line:#ddd3c3;--soft:#e7dfd1;color-scheme:light}
+[data-theme="sage"]{--bg:#e9eee8;--surface:#f4f7f3;--ink:#1d2a22;--mute:#5f6f64;--faint:#9aaa9f;--line:#d5ddd5;--soft:#dfe6de;color-scheme:light}
+[data-theme="graphite"]{--bg:#121213;--surface:#19191b;--ink:#ececee;--mute:#9a9aa2;--faint:#5f5f66;--line:#29292d;--soft:#202023;color-scheme:dark}
+[data-theme="night"]{--bg:#0d1220;--surface:#131a2b;--ink:#e8ecf5;--mute:#93a0ba;--faint:#56627b;--line:#222c42;--soft:#1a2236;color-scheme:dark}
+[data-font="sans"]{--fh:var(--sans);--fd:var(--sans)}
+[data-font="serif"]{--fh:var(--sans);--fd:var(--serif)}
+[data-font="mono"]{--fh:var(--sans);--fd:var(--mono)}
+[data-radius="sharp"]{--r:2px}[data-radius="soft"]{--r:14px}[data-radius="round"]{--r:26px}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--fh);-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+::selection{background:color-mix(in srgb,var(--acc) 25%,transparent)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1160px,100% - clamp(32px,8vw,96px));margin-inline:auto}
+.mono{font-family:var(--mono);font-size:.78rem;letter-spacing:.02em}
+.mute{color:var(--mute)}
+[hidden]{display:none!important}
+
+/* ---------------- Шапка ---------------- */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{font:600 1rem/1 var(--fd);letter-spacing:-.01em}
+.nav{display:flex;gap:4px}
+.nav a{padding:8px 12px;border-radius:999px;color:var(--mute);font-size:.92rem;transition:color .2s,background .2s}
+.nav a:hover{color:var(--ink);background:var(--soft)}
+@media(max-width:640px){.nav a{padding:8px 9px;font-size:.84rem}.brand{font-size:.92rem}}
+@media(max-width:420px){.nav a:nth-child(2){display:none}}
+
+/* ---------------- Hero ---------------- */
+.hero{padding:clamp(64px,12vw,150px) 0 clamp(56px,9vw,110px)}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--mute)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.hero h1{font:500 clamp(2.8rem,8.4vw,6.6rem)/1 var(--fd);letter-spacing:-.045em;margin:22px 0 18px;max-width:14ch;text-wrap:balance}
+.hero .role{font:400 clamp(1.15rem,2.2vw,1.55rem)/1.35 var(--fd);color:var(--mute);letter-spacing:-.015em}
+.hero .intro{max-width:56ch;margin-top:22px;color:var(--mute);font-size:1.04rem}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 20px;border-radius:min(var(--r),999px);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:500;font-size:.95rem;transition:transform .25s var(--ease),background .2s,border-color .2s,opacity .2s}
+.btn:hover{border-color:var(--faint)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.btn.primary:hover{opacity:.88}
+.btn.sm{min-height:36px;padding:7px 13px;font-size:.85rem}
+.btn.danger{color:#c2312a}
+.btn svg{width:17px;height:17px}
+
+/* ---------------- Бөлімдер ---------------- */
+section.block{padding:clamp(56px,9vw,110px) 0;border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 30px;margin-bottom:34px}
+.head h2{font:500 clamp(1.9rem,4.4vw,3.2rem)/1.05 var(--fd);letter-spacing:-.04em}
+.head p{max-width:46ch;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:.88rem;transition:all .2s}
+.chip:hover{color:var(--ink);border-color:var(--faint)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Жұмыстар торы */
+.grid{display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.work{display:flex;flex-direction:column;gap:14px;text-align:left;background:none;border:0;padding:0;color:inherit}
+.work.featured{grid-column:span 2}
+@media(max-width:560px){.work.featured{grid-column:auto}}
+.cover{position:relative;overflow:hidden;border-radius:var(--r);background:var(--soft);aspect-ratio:4/3;border:1px solid var(--line)}
+.work.featured .cover{aspect-ratio:16/9}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.work:hover .cover img{transform:scale(1.035)}
+.cover .ph{position:absolute;inset:0;display:grid;place-items:center;font:500 clamp(2rem,5vw,3.4rem)/1 var(--fd);color:var(--faint);letter-spacing:-.04em}
+.cover .count{position:absolute;right:12px;bottom:12px;padding:4px 9px;border-radius:999px;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(6px);color:var(--ink)}
+.work h3{font:500 1.15rem/1.3 var(--fd);letter-spacing:-.02em;display:flex;justify-content:space-between;gap:10px}
+.work h3 span:last-child{color:var(--faint);transition:transform .3s var(--ease),color .2s}
+.work:hover h3 span:last-child{transform:translate(3px,-3px);color:var(--ink)}
+.work .meta{color:var(--mute);margin-top:-8px}
+.work .sum{color:var(--mute);font-size:.95rem}
+.empty{padding:60px 20px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:var(--r)}
+
+/* Мен туралы */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,6vw,90px)}
+@media(max-width:800px){.about{grid-template-columns:1fr}}
+.about .text{font:400 clamp(1.1rem,1.9vw,1.4rem)/1.6 var(--fd);letter-spacing:-.01em;white-space:pre-line}
+.about h3{font:500 .8rem/1 var(--mono);color:var(--mute);margin-bottom:16px;text-transform:uppercase;letter-spacing:.08em}
+.skills{display:flex;flex-wrap:wrap;gap:8px}
+.skills span{padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:.92rem}
+.loc{margin-top:28px;display:flex;align-items:center;gap:8px;color:var(--mute)}
+
+/* Байланыс */
+.contact-big{display:inline-block;font:500 clamp(1.6rem,5vw,3.6rem)/1.1 var(--fd);letter-spacing:-.04em;border-bottom:2px solid var(--line);padding-bottom:6px;transition:border-color .3s;word-break:break-word}
+.contact-big:hover{border-color:var(--acc)}
+.rows{margin-top:44px;border-top:1px solid var(--line)}
+.rows a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 2px;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
+.rows a:hover{padding-left:10px}
+.rows a span:first-child{color:var(--mute)}
+.rows a span:last-child{font-weight:500;display:flex;gap:10px;align-items:center;word-break:break-all;text-align:right}
+footer{padding:34px 0 50px;color:var(--mute);font-size:.88rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer button{background:none;border:0;color:var(--faint);padding:0;font-size:.85rem}
+footer button:hover{color:var(--ink)}
+
+/* Ашылу анимациясы */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0ms)}
+.rv.in,.no-motion .rv{opacity:1;transform:none}
+.no-motion *{transition-duration:0s!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+
+/* ---------------- Жұмыс терезесі ---------------- */
+.modal{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;align-items:flex-start;overflow:auto;background:color-mix(in srgb,var(--bg) 70%,#000 30%);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;padding:clamp(0px,4vw,40px)}
+.modal.on{opacity:1;visibility:visible}
+.sheet{position:relative;width:min(980px,100%);background:var(--bg);border-radius:var(--r);border:1px solid var(--line);padding:clamp(20px,4vw,44px);transform:translateY(20px);transition:transform .4s var(--ease);min-height:min(100%,300px)}
+.modal.on .sheet{transform:none}
+@media(max-width:600px){.modal{padding:0}.sheet{border-radius:0;min-height:100%;border:0}}
+.x{position:sticky;top:0;float:right;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;z-index:2}
+.x svg{width:18px;height:18px}
+.detail h2{font:500 clamp(1.8rem,4.6vw,3.2rem)/1.05 var(--fd);letter-spacing:-.04em;margin:8px 0 10px;padding-right:50px}
+.gallery{display:grid;gap:14px;margin:26px 0}
+.gallery img{width:100%;border-radius:var(--r);border:1px solid var(--line);background:var(--soft)}
+.detail .desc{white-space:pre-line;font-size:1.04rem;max-width:68ch}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+
+/* ---------------- Админ панелі ---------------- */
+.admin{position:fixed;inset:0;z-index:60;display:flex;justify-content:flex-end;background:#0006;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.admin.on{opacity:1;visibility:visible}
+.panel{width:min(560px,100%);height:100%;overflow:auto;background:var(--bg);border-left:1px solid var(--line);transform:translateX(30px);transition:transform .35s var(--ease)}
+.admin.on .panel{transform:none}
+.ptop{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:16px 20px 0}
+.ptop .row1{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.ptop b{font:600 1.05rem var(--fd)}
+.tabs{display:flex;gap:4px}
+.tabs button{padding:10px 14px;border:0;background:none;color:var(--mute);border-bottom:2px solid transparent;font-weight:500}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.pbody{padding:20px 20px 24px;display:grid;gap:16px;align-content:start}
+.field{display:grid;gap:6px}
+.field label{font-size:.82rem;color:var(--mute);font-weight:500}
+.field input,.field textarea,.field select{width:100%;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);outline:none;transition:border-color .2s}
+.field input:focus,.field textarea:focus{border-color:var(--faint)}
+.field textarea{resize:vertical;min-height:90px}
+.group{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px;background:var(--surface)}
+.group > h4{margin:0;font:600 .78rem/1 var(--mono);color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.two{grid-template-columns:1fr}}
+.savebar{position:sticky;bottom:0;align-items:center;margin:8px -20px -24px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;z-index:2}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sw{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);text-align:left;display:grid;gap:8px;font-size:.84rem}
+.sw i{display:block;height:44px;border-radius:8px;border:1px solid #0001;position:relative}
+.sw i::after{content:"";position:absolute;left:10px;bottom:10px;width:40%;height:6px;border-radius:3px;background:var(--dot)}
+.sw.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.dots{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
+.dot.on{box-shadow:0 0 0 2px var(--ink)}
+.dots input[type=color]{width:42px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:3px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--mute);font-size:.88rem}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.witem{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.witem .th{width:56px;height:42px;border-radius:8px;background:var(--soft);object-fit:cover}
+.witem b{font-weight:600;font-size:.95rem;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.witem small{color:var(--mute)}
+.witem .acts{display:flex;gap:4px}
+.ib{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--bg);display:grid;place-items:center;padding:0}
+.ib svg{width:15px;height:15px}
+.ib:disabled{opacity:.35;cursor:default}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.thumb{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:var(--soft)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .tb{position:absolute;inset:auto 4px 4px 4px;display:flex;justify-content:space-between}
+.thumb .tb button{width:26px;height:26px;border-radius:7px;border:0;background:#000a;color:#fff;font-size:.8rem;display:grid;place-items:center;padding:0}
+.thumb .cv{position:absolute;left:4px;top:4px;padding:2px 7px;border-radius:6px;background:#000a;color:#fff;font:500 .66rem var(--mono)}
+.upload{display:grid;place-items:center;gap:4px;border:1px dashed var(--faint);border-radius:10px;aspect-ratio:4/3;color:var(--mute);font-size:.8rem;text-align:center;cursor:pointer}
+.upload input{display:none}
+.check{display:flex;gap:10px;align-items:center;font-size:.92rem}
+.check input{width:18px;height:18px;accent-color:var(--ink)}
+.hint{font-size:.82rem;color:var(--mute)}
+.login{max-width:360px;margin:12vh auto 0;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:14px}
+.login h3{font:500 1.5rem var(--fd);letter-spacing:-.02em}
+.toast{position:fixed;left:50%;bottom:24px;z-index:80;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:.9rem;font-weight:500;transition:all .35s var(--ease);pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.bad{background:#c2312a;color:#fff}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="#" data-t="brand"></a>
+  <nav class="nav"><a href="#works" data-t="worksTitle"></a><a href="#about" data-t="aboutTitle"></a><a href="#contact" data-t="contactTitle"></a></nav>
+</div></header>
+
+<main>
+  <section class="hero wrap">
+    <p class="kicker mono rv" data-t="heroKicker"></p>
+    <h1 class="rv" style="--d:80ms" data-t="name"></h1>
+    <p class="role rv" style="--d:160ms" data-t="role"></p>
+    <p class="intro rv" style="--d:220ms" data-t="intro"></p>
+    <div class="actions rv" style="--d:280ms">
+      <a class="btn primary" href="#works"><span data-t="ctaPrimary"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+      <a class="btn" href="#contact" data-t="ctaSecondary"></a>
+    </div>
+  </section>
+
+  <section class="block" id="works"><div class="wrap">
+    <div class="head rv"><h2 data-t="worksTitle"></h2><p data-t="worksLead"></p></div>
+    <div class="chips rv" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div></section>
+
+  <section class="block" id="about"><div class="wrap about">
+    <div><div class="head rv" style="margin-bottom:22px"><h2 data-t="aboutTitle"></h2></div><p class="text rv" data-t="about"></p></div>
+    <div class="rv" style="--d:120ms;align-self:end">
+      <h3 data-t="skillsTitle"></h3>
+      <div class="skills" id="skills"></div>
+      <p class="loc" id="loc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-t="location"></span></p>
+    </div>
+  </div></section>
+
+  <section class="block" id="contact"><div class="wrap">
+    <div class="head rv"><h2 data-t="contactTitle"></h2><p data-t="contactLead"></p></div>
+    <a class="contact-big rv" id="mailBig"></a>
+    <div class="rows rv" id="rows"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><span data-t="footer"></span><button type="button" id="openAdmin">Админ</button></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<div class="admin" id="admin"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===================== КӨМЕКШІЛЕР ===================== */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ICON={
+  arrow:'<path d="M7 17L17 7M8 7h9v9"/>', x:'<path d="M6 6l12 12M18 6L6 18"/>', up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  down:'<path d="M12 5v14M6 13l6 6 6-6"/>', edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>', trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  left:'<path d="M15 6l-6 6 6 6"/>', right:'<path d="M9 6l6 6-6 6"/>', plus:'<path d="M12 5v14M5 12h14"/>'
+};
+const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+let D={texts:{},settings:{},works:[]}, TOKEN=sessionStorage.getItem("pf-admin")||"", FILTER="all", OPEN=-1, toastT;
+function toast(msg,bad){const t=$("#toast");t.textContent=msg;t.className="toast on"+(bad?" bad":"");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),2600)}
+const ERR={bad_pin:"PIN қате",too_many:"Тым көп әрекет. 15 минуттан кейін көріңіз",admin_required:"Қайта кіру керек",title_required:"Атауын жазыңыз",bad_image:"Сурет форматы қолдау таппады",too_large:"Файл тым үлкен",generic:"Қате орын алды"};
+async function api(method,path,body){
+  const h={"Content-Type":"application/json"}; if(TOKEN)h["x-admin-token"]=TOKEN;
+  const r=await fetch(path,{method,headers:h,body:body===undefined?undefined:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){ if(j.error==="admin_required"){TOKEN="";sessionStorage.removeItem("pf-admin");} throw Object.assign(new Error(j.error||"generic"),{code:j.error||"generic"}); }
+  return j;
+}
+const errMsg=e=>ERR[e.code]||ERR.generic;
+
+/* ===================== СТИЛЬ ===================== */
+const THEMES=[["paper","Қағаз","#f7f5f0","#1b1b1a"],["snow","Ақ","#fafafa","#111113"],["sand","Құм","#efe8dc","#2a241c"],["sage","Шалфей","#e9eee8","#1d2a22"],["graphite","Графит","#121213","#ececee"],["night","Түн","#0d1220","#e8ecf5"]];
+const ACCENTS=["#1b1b1a","#c2410c","#b45309","#15803d","#2563eb","#7c3aed","#db2777"];
+function lum(hex){const n=parseInt(hex.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function applyStyle(s){
+  const r=document.documentElement;
+  r.dataset.theme=s.theme||"paper"; r.dataset.font=s.font||"sans"; r.dataset.radius=s.radius||"soft";
+  r.style.setProperty("--cols",s.columns||3);
+  const th=THEMES.find(t=>t[0]===r.dataset.theme)||THEMES[0];
+  let acc=/^#[0-9a-f]{6}$/i.test(s.accent||"")?s.accent:"#1b1b1a";
+  const dark=lum(th[2])<.2;
+  if(Math.abs(lum(acc)-lum(th[2]))<.12) acc=th[3];          // акцент фонмен қосылып кетпесін
+  r.style.setProperty("--acc",acc);
+  r.style.setProperty("--acc-ink",lum(acc)>.45?"#111113":"#ffffff");
+  document.body.classList.toggle("no-motion",s.motion===false);
+  document.querySelector('meta[name="theme-color"]').content=th[2];
+}
+
+/* ===================== КӨРСЕТУ ===================== */
+function renderTexts(){
+  const T=D.texts;
+  $$("[data-t]").forEach(el=>{el.textContent=T[el.dataset.t]||""});
+  document.title=(T.name||"Портфолио")+(T.role?" — "+T.role:"");
+  $("#skills").innerHTML=(T.skills||"").split(",").map(s=>s.trim()).filter(Boolean).map(s=>`<span>${esc(s)}</span>`).join("");
+  $("#loc").hidden=!T.location;
+  const big=$("#mailBig");
+  if(T.email){big.textContent=T.email;big.href="mailto:"+T.email;big.hidden=false}
+  else if(T.telegram){big.textContent=T.telegram;big.href=tgUrl(T.telegram);big.hidden=false}
+  else big.hidden=true;
+  const rows=[["Email",T.email,v=>"mailto:"+v],["Telegram",T.telegram,tgUrl],["Instagram",T.instagram,v=>handleUrl(v,"https://instagram.com/")],
+    ["TikTok",T.tiktok,v=>handleUrl(v,"https://www.tiktok.com/@")],["Телефон",T.phone,v=>"tel:"+v.replace(/[^\d+]/g,"")]].filter(r=>r[1]);
+  $("#rows").innerHTML=rows.map(([l,v,f])=>`<a href="${esc(f(v))}" ${f(v).startsWith("http")?'target="_blank" rel="noopener"':""}><span>${esc(l)}</span><span>${esc(v)} ${ic("arrow").replace("<svg",'<svg width="16" height="16"')}</span></a>`).join("");
+  $("#rows").hidden=!rows.length;
+}
+const tgUrl=v=>/^https?:/.test(v)?v:"https://t.me/"+v.replace(/^@/,"");
+const handleUrl=(v,base)=>/^https?:/.test(v)?v:base+v.replace(/^@/,"");
+function cats(){return [...new Set(D.works.map(w=>w.category).filter(Boolean))]}
+function renderWorks(){
+  const c=cats();
+  if(!c.includes(FILTER))FILTER="all";
+  $("#chips").innerHTML=c.length>1?[["all",D.texts.allLabel||"Барлығы"],...c.map(x=>[x,x])].map(([k,l])=>`<button class="chip ${FILTER===k?"on":""}" data-f="${esc(k)}">${esc(l)}</button>`).join(""):"";
+  const list=D.works.map((w,i)=>[w,i]).filter(([w])=>FILTER==="all"||w.category===FILTER);
+  $("#grid").innerHTML=list.length?list.map(([w,i],n)=>`<button class="work rv ${w.featured?"featured":""}" style="--d:${(n%3)*90}ms" data-open="${i}">
+    <div class="cover">${w.images[0]?`<img src="${esc(w.images[0])}" alt="${esc(w.title)}" loading="lazy">`:`<div class="ph">${esc(initials(w.title))}</div>`}
+      ${w.images.length>1?`<span class="count mono">${w.images.length} фото</span>`:""}</div>
+    <h3><span>${esc(w.title)}</span><span>${ic("arrow").replace("<svg",'<svg width="18" height="18"')}</span></h3>
+    ${(w.category||w.year)?`<p class="meta mono">${esc([w.category,w.year].filter(Boolean).join(" · "))}</p>`:""}
+    ${w.summary?`<p class="sum">${esc(w.summary)}</p>`:""}
+  </button>`).join(""):`<div class="empty" style="grid-column:1/-1">Әзірге жұмыс жоқ.${TOKEN?" Админ панелінен «Жаңа жұмыс» қосыңыз.":""}</div>`;
+  observe();
+}
+const initials=t=>t.split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase();
+function render(){renderTexts();renderWorks()}
+
+/* Жұмысты ашу */
+function openWork(i){
+  const w=D.works[i]; if(!w)return; OPEN=i;
+  const prev=D.works[i-1], next=D.works[i+1];
+  $("#sheet").innerHTML=`<button class="x" data-close aria-label="Жабу">${ic("x")}</button>
+  <article class="detail">
+    ${(w.category||w.year)?`<p class="mono mute">${esc([w.category,w.year].filter(Boolean).join(" · "))}</p>`:""}
+    <h2>${esc(w.title)}</h2>
+    ${w.summary?`<p class="mute" style="font-size:1.1rem">${esc(w.summary)}</p>`:""}
+    ${w.images.length?`<div class="gallery">${w.images.map(src=>`<img src="${esc(src)}" alt="${esc(w.title)}" loading="lazy">`).join("")}</div>`:`<div style="height:26px"></div>`}
+    ${w.description?`<p class="desc">${esc(w.description)}</p>`:""}
+    ${w.link?`<p style="margin-top:26px"><a class="btn primary" href="${esc(w.link)}" target="_blank" rel="noopener">${esc(w.linkLabel||"Жобаны ашу")} ${ic("arrow")}</a></p>`:""}
+    <div class="pager">${prev?`<button class="btn sm" data-open="${i-1}">${ic("left")} ${esc(prev.title)}</button>`:"<span></span>"}${next?`<button class="btn sm" data-open="${i+1}">${esc(next.title)} ${ic("right")}</button>`:""}</div>
+  </article>`;
+  $("#modal").classList.add("on"); $("#modal").scrollTop=0; document.body.style.overflow="hidden";
+}
+function closeWork(){OPEN=-1;$("#modal").classList.remove("on");if(!$("#admin").classList.contains("on"))document.body.style.overflow=""}
+
+/* Ашылу анимациясы */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+function observe(){$$(".rv:not(.in)").forEach(el=>io.observe(el))}
+addEventListener("scroll",()=>$("#top").classList.toggle("scrolled",scrollY>10),{passive:true});
+
+/* ===================== АДМИН ПАНЕЛІ ===================== */
+let TAB="works", EDIT=null, DRAFT=null;
+const TEXT_FORM=[
+  ["Басты бөлім",[["brand","Сайт атауы (жоғарғы сол жақ)"],["heroKicker","Кіші жазу (аттың үстінде)"],["name","Атың"],["role","Мамандығың"],["intro","Қысқаша сипаттама","area"],["ctaPrimary","Бірінші батырма"],["ctaSecondary","Екінші батырма"]]],
+  ["Жұмыстар бөлімі",[["worksTitle","Тақырып"],["worksLead","Сипаттама","area"],["allLabel","«Барлығы» сүзгісінің атауы"]]],
+  ["Мен туралы",[["aboutTitle","Тақырып"],["about","Мәтін","area"],["skillsTitle","Дағдылар тақырыбы"],["skills","Дағдылар (үтірмен бөліп жаз)"],["location","Қала / ел"]]],
+  ["Байланыс",[["contactTitle","Тақырып"],["contactLead","Сипаттама"],["email","Email"],["telegram","Telegram (@username)"],["instagram","Instagram (@username)"],["tiktok","TikTok (@username)"],["phone","Телефон"]]],
+  ["Төменгі жол",[["footer","Footer мәтіні"]]]
+];
+function openAdmin(){ $("#admin").classList.add("on"); document.body.style.overflow="hidden"; renderAdmin(); }
+function closeAdmin(){ $("#admin").classList.remove("on"); if(OPEN<0)document.body.style.overflow=""; EDIT=null; DRAFT=null; applyStyle(D.settings); if(location.hash==="#admin")history.replaceState(null,"",location.pathname); }
+function renderAdmin(){
+  const p=$("#panel");
+  if(!TOKEN){
+    p.innerHTML=`<form class="login" id="loginForm"><h3>Админ панелі</h3><p class="hint">Сайтты өзгерту үшін PIN енгіз.</p>
+      <div class="field"><input name="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" required></div>
+      <button class="btn primary" type="submit">Кіру</button><button class="btn" type="button" data-aclose>Жабу</button></form>`;
+    setTimeout(()=>p.querySelector("input")?.focus(),100); return;
+  }
+  p.innerHTML=`<div class="ptop"><div class="row1"><b>Админ панелі</b><div style="display:flex;gap:6px"><button class="btn sm" data-logout>Шығу</button><button class="ib" data-aclose aria-label="Жабу">${ic("x")}</button></div></div>
+    <div class="tabs">${[["works","Жұмыстар"],["texts","Мәтіндер"],["style","Стиль"]].map(([k,l])=>`<button class="${TAB===k?"on":""}" data-tab="${k}">${l}</button>`).join("")}</div></div>
+    <div class="pbody">${TAB==="works"?(EDIT?workForm():worksList()):TAB==="texts"?textsForm():styleForm()}</div>`;
+}
+function worksList(){
+  return `<button class="btn primary" data-new>${ic("plus")} Жаңа жұмыс</button>
+  ${D.works.length?D.works.map((w,i)=>`<div class="witem">${w.images[0]?`<img class="th" src="${esc(w.images[0])}" alt="">`:`<div class="th"></div>`}
+    <div style="min-width:0"><b>${esc(w.title)}</b><small>${esc([w.category,w.year].filter(Boolean).join(" · ")||"—")} · ${w.images.length} фото</small></div>
+    <div class="acts"><button class="ib" data-mv="${i}|-1" ${i?"":"disabled"} aria-label="Жоғары">${ic("up")}</button><button class="ib" data-mv="${i}|1" ${i<D.works.length-1?"":"disabled"} aria-label="Төмен">${ic("down")}</button>
+    <button class="ib" data-edit="${i}" aria-label="Өңдеу">${ic("edit")}</button><button class="ib" data-del="${i}" aria-label="Өшіру">${ic("trash")}</button></div></div>`).join(""):`<p class="hint">Әзірге жұмыс жоқ. «Жаңа жұмыс» бас.</p>`}
+  <p class="hint">Ретін ↑ ↓ арқылы ауыстыр. Бірінші сурет — мұқаба.</p>`;
+}
+function workForm(){
+  const w=DRAFT;
+  return `<form id="workForm" class="pbody" style="padding:0">
+  <button type="button" class="btn sm" data-back style="justify-self:start">${ic("left")} Тізімге қайту</button>
+  <div class="group"><h4>${w.id?"Жұмысты өңдеу":"Жаңа жұмыс"}</h4>
+    <div class="field"><label>Атауы *</label><input name="title" maxlength="120" value="${esc(w.title)}" required></div>
+    <div class="two"><div class="field"><label>Санаты (мысалы: Сайт, Логотип)</label><input name="category" maxlength="40" value="${esc(w.category)}" list="catList"></div>
+      <div class="field"><label>Жылы</label><input name="year" maxlength="12" value="${esc(w.year)}" placeholder="2026"></div></div>
+    <datalist id="catList">${cats().map(c=>`<option value="${esc(c)}">`).join("")}</datalist>
+    <div class="field"><label>Қысқаша (карточкада көрінеді)</label><input name="summary" maxlength="240" value="${esc(w.summary)}"></div>
+    <div class="field"><label>Толық сипаттама</label><textarea name="description" rows="6" maxlength="4000">${esc(w.description)}</textarea></div>
+    <div class="two"><div class="field"><label>Сілтеме (https://...)</label><input name="link" type="url" value="${esc(w.link)}" placeholder="https://"></div>
+      <div class="field"><label>Батырма мәтіні</label><input name="linkLabel" maxlength="40" value="${esc(w.linkLabel)}" placeholder="Жобаны ашу"></div></div>
+    <label class="check"><input type="checkbox" name="featured" ${w.featured?"checked":""}> Үлкен карточка (ерекше жұмыс)</label>
+  </div>
+  <div class="group"><h4>Суреттер (12-ге дейін)</h4>
+    <div class="thumbs" id="thumbs">${thumbs()}</div>
+    <p class="hint">Бірінші сурет мұқаба болады. Суреттер автоматты түрде кішірейтіледі.</p>
+  </div>
+  <div class="savebar"><button type="button" class="btn" data-back>Бас тарту</button><button class="btn primary" type="submit">Сақтау</button></div></form>`;
+}
+function thumbs(){
+  const imgs=DRAFT.images;
+  return imgs.map((src,i)=>`<div class="thumb"><img src="${esc(src)}" alt="">${i===0?`<span class="cv">МҰҚАБА</span>`:""}
+    <div class="tb"><button type="button" data-im="${i}|-1" ${i?"":"hidden"}>←</button><button type="button" data-imdel="${i}">✕</button><button type="button" data-im="${i}|1" ${i<imgs.length-1?"":"hidden"}>→</button></div></div>`).join("")
+    +(imgs.length<12?`<label class="upload" id="upLabel">${ic("plus").replace("<svg",'<svg width="22" height="22"')}<span>Сурет қосу</span><input type="file" accept="image/*" multiple id="upInput"></label>`:"");
+}
+function textsForm(){
+  const T=D.texts;
+  return `<form id="textsForm" class="pbody" style="padding:0">${TEXT_FORM.map(([g,fs])=>`<div class="group"><h4>${g}</h4>${fs.map(([k,l,t])=>`<div class="field"><label>${l}</label>${t==="area"?`<textarea name="${k}" rows="4">${esc(T[k])}</textarea>`:`<input name="${k}" value="${esc(T[k])}">`}</div>`).join("")}</div>`).join("")}
+  <p class="hint">Бос қалдырған өріс сайтта көрсетілмейді.</p>
+  <div class="savebar"><button class="btn primary" type="submit">Мәтіндерді сақтау</button></div></form>`;
+}
+let SDRAFT=null;
+function styleForm(){
+  const s=SDRAFT||(SDRAFT={...D.settings});
+  return `<div class="group"><h4>Фон түсі</h4><div class="swatches">${THEMES.map(([k,l,bg,ink])=>`<button class="sw ${s.theme===k?"on":""}" data-st="theme|${k}"><i style="background:${bg};--dot:${ink}"></i>${l}</button>`).join("")}</div></div>
+  <div class="group"><h4>Акцент түсі</h4><div class="dots">${ACCENTS.map(c=>`<button class="dot ${s.accent===c?"on":""}" style="background:${c}" data-st="accent|${c}" aria-label="${c}"></button>`).join("")}<input type="color" id="accPick" value="${esc(s.accent)}" aria-label="Өз түсің"></div><p class="hint">Батырмалар мен кіші белгілердің түсі.</p></div>
+  <div class="group"><h4>Шрифт</h4><div class="seg">${[["sans","Заманауи"],["serif","Классикалық"],["mono","Техникалық"]].map(([k,l])=>`<button class="${s.font===k?"on":""}" data-st="font|${k}">${l}</button>`).join("")}</div></div>
+  <div class="group"><h4>Бұрыштар</h4><div class="seg">${[["sharp","Тік"],["soft","Жұмсақ"],["round","Дөңгелек"]].map(([k,l])=>`<button class="${s.radius===k?"on":""}" data-st="radius|${k}">${l}</button>`).join("")}</div></div>
+  <div class="group"><h4>Жұмыстар торы</h4><div class="seg">${[[2,"2 баған"],[3,"3 баған"]].map(([k,l])=>`<button class="${s.columns===k?"on":""}" data-st="columns|${k}">${l}</button>`).join("")}</div></div>
+  <div class="group"><label class="check"><input type="checkbox" id="motionChk" ${s.motion!==false?"checked":""}> Жұмсақ анимациялар</label></div>
+  <p class="hint">Өзгерісті бірден көресің. Келушілерге көріну үшін «Сақтау» бас.</p>
+  <div class="savebar"><button class="btn" data-sreset>Қалпына келтіру</button><button class="btn primary" data-ssave>Стильді сақтау</button></div>`;
+}
+
+/* Суреттерді кішірейтіп жүктеу */
+async function compress(file){
+  const url=URL.createObjectURL(file);
+  try{
+    const img=new Image(); img.src=url; await img.decode();
+    const max=1800, k=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement("canvas"); c.width=Math.round(img.naturalWidth*k); c.height=Math.round(img.naturalHeight*k);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    let data=c.toDataURL("image/webp",.86);
+    if(!data.startsWith("data:image/webp"))data=c.toDataURL("image/jpeg",.86);
+    return data;
+  }finally{URL.revokeObjectURL(url)}
+}
+async function uploadFiles(files){
+  const room=12-DRAFT.images.length; const list=[...files].slice(0,room);
+  const lab=$("#upLabel"); if(lab)lab.querySelector("span").textContent="Жүктелуде…";
+  for(const f of list){
+    try{ const data=await compress(f); const r=await api("POST","/api/admin/upload",{data}); DRAFT.images.push(r.url); }
+    catch(e){ toast(e.code?errMsg(e):"Суретті ашу мүмкін болмады",true); }
+    $("#thumbs").innerHTML=thumbs();
+  }
+}
+function collectWork(){
+  const f=$("#workForm"); if(!f)return;
+  for(const k of ["title","category","year","summary","description","link","linkLabel"]) DRAFT[k]=f.elements[k].value;
+  DRAFT.featured=f.elements.featured.checked;
+}
+
+/* ===================== ОҚИҒАЛАР ===================== */
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button,a");
+  if(e.target.id==="modal"){closeWork();return}
+  if(e.target.id==="admin"){closeAdmin();return}
+  if(!t)return; const d=t.dataset;
+  if(d.f!==undefined){FILTER=d.f;renderWorks();return}
+  if(d.open!==undefined){openWork(+d.open);return}
+  if("close" in d){closeWork();return}
+  if(t.id==="openAdmin"){openAdmin();return}
+  if("aclose" in d){closeAdmin();return}
+  if("logout" in d){TOKEN="";sessionStorage.removeItem("pf-admin");renderAdmin();renderWorks();return}
+  if(d.tab){collectWork();TAB=d.tab;EDIT=null;SDRAFT=null;applyStyle(D.settings);renderAdmin();return}
+  if("new" in d){EDIT="new";DRAFT={id:"",title:"",category:"",year:String(new Date().getFullYear()),summary:"",description:"",link:"",linkLabel:"",featured:false,images:[]};renderAdmin();return}
+  if(d.edit!==undefined){EDIT=+d.edit;DRAFT=JSON.parse(JSON.stringify(D.works[+d.edit]));renderAdmin();return}
+  if("back" in d){EDIT=null;DRAFT=null;renderAdmin();return}
+  if(d.im){collectWork();const[i,s]=d.im.split("|").map(Number);const a=DRAFT.images;[a[i],a[i+s]]=[a[i+s],a[i]];$("#thumbs").innerHTML=thumbs();return}
+  if(d.imdel!==undefined){DRAFT.images.splice(+d.imdel,1);$("#thumbs").innerHTML=thumbs();return}
+  if(d.del!==undefined){const w=D.works[+d.del];if(!confirm(`«${w.title}» өшірілсін бе?`))return;
+    try{D.works=(await api("DELETE","/api/admin/works/"+w.id)).works;renderWorks();renderAdmin();toast("Өшірілді")}catch(err){toast(errMsg(err),true);if(!TOKEN)renderAdmin()}return}
+  if(d.mv){const[i,s]=d.mv.split("|").map(Number);const ids=D.works.map(w=>w.id);[ids[i],ids[i+s]]=[ids[i+s],ids[i]];
+    try{D.works=(await api("PUT","/api/admin/works/order",{ids})).works;renderWorks();renderAdmin()}catch(err){toast(errMsg(err),true);if(!TOKEN)renderAdmin()}return}
+  if(d.st){const[k,v]=d.st.split("|");SDRAFT[k]=k==="columns"?+v:v;applyStyle(SDRAFT);renderAdmin();return}
+  if("sreset" in d){SDRAFT={...D.settings};applyStyle(SDRAFT);renderAdmin();return}
+  if("ssave" in d){try{D.settings=(await api("PUT","/api/admin/settings",SDRAFT)).settings;SDRAFT={...D.settings};applyStyle(D.settings);renderWorks();toast("Стиль сақталды")}catch(err){toast(errMsg(err),true);if(!TOKEN)renderAdmin()}return}
+});
+document.addEventListener("input",e=>{
+  if(e.target.id==="accPick"){SDRAFT.accent=e.target.value;applyStyle(SDRAFT);$$(".dot").forEach(x=>x.classList.remove("on"))}
+});
+document.addEventListener("change",e=>{
+  if(e.target.id==="upInput"){collectWork();uploadFiles(e.target.files);e.target.value=""}
+  if(e.target.id==="motionChk"){SDRAFT.motion=e.target.checked;applyStyle(SDRAFT)}
+});
+document.addEventListener("submit",async e=>{
+  e.preventDefault(); const f=e.target;
+  const btn=f.querySelector('[type=submit]'); if(btn)btn.disabled=true;
+  try{
+    if(f.id==="loginForm"){const r=await api("POST","/api/admin/login",{pin:f.elements.pin.value});TOKEN=r.token;sessionStorage.setItem("pf-admin",TOKEN);renderAdmin();renderWorks();toast("Қош келдің!");return}
+    if(f.id==="textsForm"){const b={};for(const[,fs]of TEXT_FORM)for(const[k]of fs)b[k]=f.elements[k].value;D.texts=(await api("PUT","/api/admin/texts",b)).texts;renderTexts();renderWorks();toast("Мәтіндер сақталды");return}
+    if(f.id==="workForm"){collectWork();if(!DRAFT.title.trim()){toast("Атауын жазыңыз",true);return}D.works=(await api("POST","/api/admin/works",DRAFT)).works;EDIT=null;DRAFT=null;renderWorks();renderAdmin();toast("Жұмыс сақталды");return}
+  }catch(err){toast(errMsg(err),true);if(!TOKEN)renderAdmin()}
+  finally{if(btn&&btn.isConnected)btn.disabled=false}
+});
+document.addEventListener("keydown",e=>{
+  if(OPEN>=0&&e.key==="ArrowRight"&&D.works[OPEN+1]){openWork(OPEN+1);return}
+  if(OPEN>=0&&e.key==="ArrowLeft"&&OPEN>0){openWork(OPEN-1);return}
+  if(e.key!=="Escape")return;
+  if($("#modal").classList.contains("on"))closeWork(); else if($("#admin").classList.contains("on"))closeAdmin();
+});
+addEventListener("hashchange",()=>{if(location.hash==="#admin")openAdmin()});
+
+/* ===================== ІСКЕ ҚОСУ ===================== */
+(async()=>{
+  try{D=await api("GET","/api/site")}catch{toast("Сервер жауап бермеді",true)}
+  applyStyle(D.settings); render(); observe();
+  if(location.hash==="#admin")openAdmin();
+})();
+</script>
+</body>
+</html>
