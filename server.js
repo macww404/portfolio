@@ -23,20 +23,27 @@ const TEXT_KEYS = ["brand","heroKicker","name","role","intro","ctaPrimary","ctaS
 function seed() {
   return {
     texts: {
-      brand: "Атың Жөнің", heroKicker: "Портфолио · 2026", name: "Атың Жөнің",
-      role: "Дизайнер және веб-әзірлеуші",
-      intro: "Таза әрі түсінікті дизайн жасаймын: сайттар, логотиптер, стрим оверлейлері. Төменде соңғы жұмыстарым.",
+      brand: "ibutux", heroKicker: "Портфолио · 2026", name: "Аян Игілік",
+      role: "Веб-дизайнер",
+      intro: "Мен 16 жастағы жас дизайнермін. Кез келген сайт дизайнын мінсіз етеміз.",
       ctaPrimary: "Жұмыстарды көру", ctaSecondary: "Байланысу",
       worksTitle: "Жұмыстар", worksLead: "Таңдаулы жобалар. Әрқайсысын ашып толық көруге болады.", allLabel: "Барлығы",
       aboutTitle: "Мен туралы",
-      about: "Ақтаудан шыққан жас дизайнермін. Әр жобада қарапайымдылық пен ыңғайлылықты бірінші орынға қоямын.",
-      skillsTitle: "Дағдылар", skills: "Веб-дизайн, UI/UX, HTML/CSS/JS, Логотип, Моушн",
+      about: "Мен 16 жастағы жас веб-дизайнермін, Ақтаудан. Сайттардың дизайнын жасап, оларды HTML, CSS және JavaScript арқылы өзім іске қосамын. Әр жобада әдемілік пен ыңғайлылықты бірінші орынға қоямын.",
+      skillsTitle: "Дағдылар", skills: "HTML, CSS, JavaScript, Веб-дизайн",
       contactTitle: "Байланыс", contactLead: "Жоба туралы жазыңыз — жауап беремін.",
-      email: "", telegram: "", instagram: "", tiktok: "", phone: "", location: "Ақтау, Қазақстан",
-      footer: "© 2026 Барлық құқықтар қорғалған"
+      email: "kolank2010@gmail.com", telegram: "@ibutux", instagram: "", tiktok: "", phone: "", location: "Ақтау, Қазақстан",
+      footer: "© 2026 Аян Игілік · ibutux"
     },
     settings: { theme: "paper", accent: "#1b1b1a", font: "sans", radius: "soft", columns: 3, motion: true },
-    works: []
+    works: [{
+      id: "a782digital1", title: "A782 DIGITAL", category: "Веб-сайт", year: "2026",
+      summary: "Ойындағы чаттарды табуды оңайлататын сайт. Сайтқа кірген ойыншылар приз ұтып ала алады.",
+      description: "A782 DIGITAL сайтын ойыншыларға ойын чаттарын тез әрі оңай табу үшін жасадым: Minecraft, Standoff 2, Clash of Clans чаттары бір жерде жиналған. Сайтқа кіріп, тіркелген ойыншылар ұтыс ойындарына қатысып, приз ала алады (мысалы, Robux немесе Free Fire алмастары). Сонымен қатар стримдер, Minecraft Hub және модпактар бөлімдері бар. Сайт қазақ, орыс және ағылшын тілдерінде, қараңғы және жарық тақырыпта жұмыс істейді. Дизайнын да, кодын да (HTML, CSS, JavaScript) өзім жасадым.",
+      link: "https://a782.onrender.com", linkLabel: "Сайтты ашу",
+      images: ["/uploads/a782a0000001.webp","/uploads/a782a0000002.webp","/uploads/a782a0000003.webp","/uploads/a782a0000004.webp"],
+      featured: true, createdAt: "2026-11-29T00:00:00.000Z"
+    }]
   };
 }
 let db;
@@ -206,7 +213,9 @@ http.createServer(async (req, res) => {
   if (p.startsWith("/uploads/")) {
     const f = path.normalize(path.join(DATA_DIR, p));
     if (!f.startsWith(UPLOAD_DIR)) { res.writeHead(403); return res.end(); }
-    return serveFile(f, res, "public, max-age=31536000, immutable");
+    const seedImg = [path.join(__dirname, "uploads", path.basename(p)), path.join(__dirname, path.basename(p))].find(x => fs.existsSync(x));
+    const file = !fs.existsSync(f) && isUpload(p) && seedImg ? seedImg : f;
+    return serveFile(file, res, "public, max-age=31536000, immutable");
   }
   // index.html public/ ішінде болмаса, server.js-пен қатар тұрған index.html беріледі
   if (p === "/" || p === "/index.html") {
